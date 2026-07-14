@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Clinica San Gabriel - Mantenimiento Biomedico",
+    "description": "CRUD de Area y Equipo (arquitectura limpia). Base: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Area",
+      "item": [
+        {
+          "name": "Crear area",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/areas", "host": ["{{baseUrl}}"], "path": ["api","areas"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Imagenologia\",\n  \"descripcion\": \"Area de rayos X, tomografia y ecografia\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar areas",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/areas", "host": ["{{baseUrl}}"], "path": ["api","areas"] }
+          }
+        },
+        {
+          "name": "Obtener area por id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/areas/1", "host": ["{{baseUrl}}"], "path": ["api","areas","1"] }
+          }
+        },
+        {
+          "name": "Actualizar area",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/areas/1", "host": ["{{baseUrl}}"], "path": ["api","areas","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Imagenologia\",\n  \"descripcion\": \"Rayos X, TAC, resonancia y ecografia\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar area",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/areas/1", "host": ["{{baseUrl}}"], "path": ["api","areas","1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipo",
+      "item": [
+        {
+          "name": "Registrar equipo",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/equipos", "host": ["{{baseUrl}}"], "path": ["api","equipos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"EQ-001\",\n  \"nombre\": \"Monitor de signos vitales\",\n  \"marca\": \"Philips\",\n  \"modelo\": \"IntelliVue MX40\",\n  \"numeroSerie\": \"SN-2024-0001\",\n  \"estado\": \"OPERATIVO\",\n  \"frecuenciaMantenimientoDias\": 180,\n  \"fechaProximoMantenimiento\": \"2026-01-15\",\n  \"areaId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar equipos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/equipos", "host": ["{{baseUrl}}"], "path": ["api","equipos"] }
+          }
+        },
+        {
+          "name": "Obtener equipo por id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/equipos/1", "host": ["{{baseUrl}}"], "path": ["api","equipos","1"] }
+          }
+        },
+        {
+          "name": "Actualizar equipo",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/equipos/1", "host": ["{{baseUrl}}"], "path": ["api","equipos","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"EQ-001\",\n  \"nombre\": \"Monitor de signos vitales\",\n  \"marca\": \"Philips\",\n  \"modelo\": \"IntelliVue MX450\",\n  \"numeroSerie\": \"SN-2024-0001\",\n  \"estado\": \"EN_MANTENIMIENTO\",\n  \"frecuenciaMantenimientoDias\": 120,\n  \"fechaProximoMantenimiento\": \"2026-03-01\",\n  \"areaId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar equipo",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/equipos/1", "host": ["{{baseUrl}}"], "path": ["api","equipos","1"] }
+          }
+        },
+        {
+          "name": "Equipos con mantenimiento vencido (JPQL)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/equipos/vencidos", "host": ["{{baseUrl}}"], "path": ["api","equipos","vencidos"] }
+          }
+        },
+        {
+          "name": "Equipos por area (JPQL)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/equipos/por-area?areaId=1",
+              "host": ["{{baseUrl}}"], "path": ["api","equipos","por-area"],
+              "query": [ { "key": "areaId", "value": "1" } ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
