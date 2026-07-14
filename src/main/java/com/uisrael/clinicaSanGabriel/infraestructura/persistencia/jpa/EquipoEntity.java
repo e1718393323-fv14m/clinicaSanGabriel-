@@ -40,12 +40,10 @@ public class EquipoEntity {
     @Column(name = "fecha_proximo_mantenimiento")
     private LocalDate fechaProximoMantenimiento;
 
-    // Relacion N - 1: muchos equipos pertenecen a un area
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "area_id", nullable = false)
     private AreaEntity area;
 
-    // Relacion N - 1: muchos equipos pueden ser de un mismo tipo (opcional)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tipo_equipo_id")
     private TipoEquipoEntity tipoEquipo;

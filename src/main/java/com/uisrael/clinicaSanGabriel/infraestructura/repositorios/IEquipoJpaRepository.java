@@ -15,23 +15,18 @@ import com.uisrael.clinicaSanGabriel.infraestructura.persistencia.jpa.EquipoEnti
 @Repository
 public interface IEquipoJpaRepository extends JpaRepository<EquipoEntity, Long> {
 
-    // Consultas derivadas
     Optional<EquipoEntity> findByCodigo(String codigo);
     boolean existsByCodigo(String codigo);
 
-    // JPQL: equipos con mantenimiento vencido (fecha programada anterior a hoy)
     @Query("SELECT e FROM EquipoEntity e WHERE e.fechaProximoMantenimiento < :fecha")
     List<EquipoEntity> buscarConMantenimientoVencido(@Param("fecha") LocalDate fecha);
 
-    // JPQL: navega la relacion equipo -> area (e.area.id)
     @Query("SELECT e FROM EquipoEntity e WHERE e.area.id = :areaId")
     List<EquipoEntity> buscarPorArea(@Param("areaId") Long areaId);
 
-    // JPQL: buscar por texto en el nombre (LIKE, insensible a mayusculas)
     @Query("SELECT e FROM EquipoEntity e WHERE LOWER(e.nombre) LIKE LOWER(CONCAT('%', :texto, '%'))")
     List<EquipoEntity> buscarPorNombre(@Param("texto") String texto);
 
-    // JPQL con agregacion: contar equipos por estado
     @Query("SELECT COUNT(e) FROM EquipoEntity e WHERE e.estado = :estado")
     long contarPorEstado(@Param("estado") EstadoEquipo estado);
 }

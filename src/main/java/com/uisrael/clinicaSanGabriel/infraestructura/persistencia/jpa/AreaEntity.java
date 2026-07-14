@@ -21,7 +21,6 @@ public class AreaEntity {
     @Column(length = 250)
     private String descripcion;
 
-    // Relacion 1 - N: un area tiene muchos equipos
     @OneToMany(mappedBy = "area", fetch = FetchType.LAZY)
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
